@@ -27,7 +27,7 @@ Do not enable network scripting access solely for this CLI. Keep Resolve access 
 ## Install
 
 ```bash
-git clone https://github.com/YOUR_ACCOUNT/freeland-davinci.git
+git clone https://github.com/Jianyuuuuu/freeland-davinci.git
 cd freeland-davinci
 uv sync --locked
 ```
