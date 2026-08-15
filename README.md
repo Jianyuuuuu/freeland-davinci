@@ -51,9 +51,9 @@ uv run davinci manual sync
 
 The equivalent standalone script is `uv run python scripts/sync_official_manual.py`.
 
-The command discovers the current URL on Blackmagic's official product page, verifies that the response is a PDF, limits the download to 500 MiB, and stores it only in the operating system's local cache. It returns JSON with the local path, official source URL, and SHA-256. It does not download during installation or during normal Resolve operations.
+The command discovers the current URL on Blackmagic's official product page, permits only HTTPS on the expected Blackmagic hosts, caps redirects and transfer time, checks basic PDF structure, limits the download to 500 MiB, and stores it only in a private operating-system cache. It returns JSON with the local path, official source URL, and SHA-256. It does not download during installation or during normal Resolve operations.
 
-The PDF and its generated metadata remain outside the repository and are not redistributed by this project. The manual is Blackmagic Design material and remains subject to its terms.
+The PDF and its generated metadata remain outside the repository and are not redistributed by this project. The manual is Blackmagic Design material and remains subject to its terms. Blackmagic does not publish a detached signature or checksum for this manual, so the command relies on HTTPS to its official endpoints rather than claiming independent publisher-content verification.
 
 ## Safe operating model
 
