@@ -1,19 +1,53 @@
 # freeland-davinci
 
-`freeland-davinci` is a JSON-first command-line interface for controlling a locally running DaVinci Resolve instance through Blackmagic Design's documented scripting API.
+Give an AI agent a safe pair of hands in DaVinci Resolve.
 
-It is for editors, pipeline developers, and agent builders who need repeatable Resolve operations without driving the UI by hand.
+`freeland-davinci` lets agents inspect a locally running Resolve instance, prepare repeatable editing work, and carry out explicitly approved operations through Blackmagic Design's documented scripting API. It returns structured JSON, so an agent can reason from the actual project rather than guessing from a screen.
 
 > This project is independent and is not affiliated with or endorsed by Blackmagic Design.
 
-## What it can do
+## What an agent can help you do
 
-- Inspect the Resolve application, project, media pool, timelines, clips, render queue, and storage.
-- Create and manage bins, timelines, markers, tracks, metadata, project settings, renders, and exports.
-- Work with Color, Fairlight, Deliver, and Fusion primitives exposed by the Resolve scripting API.
-- Return machine-readable JSON on standard output, with diagnostics written to standard error.
+### Start safely, even on a new machine
+
+Before touching a production project, an agent can check whether Resolve is available, whether Local scripting is configured, and whether a project is open. It can also preview a disposable demo project—useful for a first-run screenshot or a quick confidence check.
+
+```bash
+uv run davinci doctor
+uv run davinci demo start --dry-run
+```
+
+### Turn a folder of rushes into an edit-ready plan
+
+Ask an agent to prepare a review-cut workspace: preview importing footage into a named bin and creating a named timeline before it changes anything in Resolve.
+
+```bash
+uv run davinci media import /absolute/path/to/rushes --bin "Interview selects" --dry-run
+uv run davinci timeline create "Client review v1" --fps 24 --dry-run
+```
+
+### Let the agent understand the cut before it suggests a change
+
+An agent can read the current project, timeline, tracks, media pool, render queue, and storage first. That makes prompts like “what is ready for review?” or “what still needs delivery?” grounded in the actual project state.
+
+```bash
+uv run davinci project current
+uv run davinci timeline current
+uv run davinci timeline tracks
+uv run davinci render job list
+```
+
+### Make technical Resolve work repeatable
+
+The CLI exposes the scripting primitives for media organization, timelines, markers, metadata, Color, Fusion, Fairlight, renders, and exports. An agent can combine those primitives into a review workflow that fits your own production conventions, while showing the intended change before it writes.
 
 The public release deliberately does **not** include any third-party manuals, media, Resolve projects, example client data, or experimental workflow automation.
+
+## Designed for agents, not just terminals
+
+Every command returns machine-readable JSON on standard output and sends diagnostics to standard error. That gives an agent a dependable loop: inspect the project, explain its plan, preview a supported operation where available, then act only with your approval.
+
+For example, instead of asking an agent to click around the interface, you can ask it to inspect the current edit, organize incoming footage, create a review timeline, report the render queue, or work with the Color, Fusion, Fairlight, and Deliver surfaces that Resolve exposes to scripts.
 
 ## Requirements
 
