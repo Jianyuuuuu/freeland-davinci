@@ -1,0 +1,107 @@
+# freeland-davinci
+
+`freeland-davinci` is a JSON-first command-line interface for controlling a locally running DaVinci Resolve instance through Blackmagic Design's documented scripting API.
+
+It is for editors, pipeline developers, and agent builders who need repeatable Resolve operations without driving the UI by hand.
+
+> This project is independent and is not affiliated with or endorsed by Blackmagic Design.
+
+## What it can do
+
+- Inspect the Resolve application, project, media pool, timelines, clips, render queue, and storage.
+- Create and manage bins, timelines, markers, tracks, metadata, project settings, renders, and exports.
+- Work with Color, Fairlight, Deliver, and Fusion primitives exposed by the Resolve scripting API.
+- Return machine-readable JSON on standard output, with diagnostics written to standard error.
+
+The public release deliberately does **not** include any third-party manuals, media, Resolve projects, example client data, or experimental workflow automation.
+
+## Requirements
+
+- Python 3.10 or later.
+- [uv](https://docs.astral.sh/uv/).
+- DaVinci Resolve installed on the same machine and a project open.
+- Resolve scripting enabled for **Local** access in `Preferences > System > General > External scripting using`.
+
+Do not enable network scripting access solely for this CLI. Keep Resolve access local unless you have independently secured and reviewed a network workflow.
+
+## Install
+
+```bash
+git clone https://github.com/YOUR_ACCOUNT/freeland-davinci.git
+cd freeland-davinci
+uv sync --locked
+```
+
+Run the first diagnostics before changing a project:
+
+```bash
+uv run davinci inspect environment
+uv run davinci app version
+uv run davinci project current
+uv run davinci timeline list
+```
+
+## Safe operating model
+
+Resolve projects can contain valuable production work. Start with a copied project or a disposable timeline, use `--dry-run` whenever the command offers it, and make backups before any write operation.
+
+For example:
+
+```bash
+# Preview a new timeline without changing Resolve.
+uv run davinci timeline create "Review Cut" --fps 24 --dry-run
+
+# Preview importing a media folder.
+uv run davinci media import /absolute/path/to/media --bin "Media" --dry-run
+
+# Read-only inspection.
+uv run davinci project current
+uv run davinci media bin-list
+uv run davinci render job list
+```
+
+`--dry-run` is command-specific. Read each command's `--help` output before use.
+
+## Command groups
+
+```text
+davinci app
+davinci project
+davinci media
+davinci storage
+davinci clip
+davinci timeline
+davinci timeline-advanced
+davinci item
+davinci color
+davinci fusion
+davinci fairlight
+davinci render
+davinci deliver
+davinci export
+davinci inspect
+```
+
+Use `uv run davinci <group> --help` to discover the current commands and options.
+
+## Development and release checks
+
+```bash
+uv sync --locked
+python3 -m unittest discover -s tests -v
+bash scripts/audit.sh
+```
+
+The automated suite validates CLI registration, input guards, repository hygiene, structured assets, and Python syntax. It does not replace live Resolve integration testing. Test any mutation against a throwaway project on every Resolve version and operating system you intend to support.
+
+## Security
+
+Please report vulnerabilities privately as described in [SECURITY.md](SECURITY.md). Do not file public issues for suspected security vulnerabilities.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Contributions must include tests and must not add client media, credentials, proprietary manuals, personal paths, or machine-specific configuration.
+
+## License
+
+The source code is available under the [MIT License](LICENSE).

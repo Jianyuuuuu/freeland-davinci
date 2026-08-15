@@ -1,0 +1,21 @@
+[project]
+name = "freeland-davinci"
+version = "0.2.0"
+description = "A JSON-first command-line interface for DaVinci Resolve"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "pyyaml>=6.0",
+    "typer>=0.12.0",
+]
+
+[project.scripts]
+davinci = "freeland_davinci.cli.main:main"
+
+[tool.uv]
+cache-dir = ".uv-cache"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

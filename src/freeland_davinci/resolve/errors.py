@@ -1,0 +1,29 @@
+from enum import Enum
+
+
+class ErrorCode(str, Enum):
+    RESOLVE_NOT_INSTALLED = "RESOLVE_NOT_INSTALLED"
+    RESOLVE_NOT_RUNNING = "RESOLVE_NOT_RUNNING"
+    PROJECT_NOT_FOUND = "PROJECT_NOT_FOUND"
+    PROJECT_NOT_OPEN = "PROJECT_NOT_OPEN"
+    TIMELINE_NOT_FOUND = "TIMELINE_NOT_FOUND"
+    ITEM_NOT_FOUND = "ITEM_NOT_FOUND"
+    ITEM_NOT_SELECTED = "ITEM_NOT_SELECTED"
+    MARKER_NOT_FOUND = "MARKER_NOT_FOUND"
+    MEDIA_NOT_FOUND = "MEDIA_NOT_FOUND"
+    RENDER_PRESET_NOT_FOUND = "RENDER_PRESET_NOT_FOUND"
+    RENDER_JOB_NOT_FOUND = "RENDER_JOB_NOT_FOUND"
+    BIN_NOT_FOUND = "BIN_NOT_FOUND"
+    IMPORT_FAILED = "IMPORT_FAILED"
+    INVALID_ARGUMENT = "INVALID_ARGUMENT"
+    UNSUPPORTED_OPERATION = "UNSUPPORTED_OPERATION"
+    OPERATION_FAILED = "OPERATION_FAILED"
+    UNKNOWN_ERROR = "UNKNOWN_ERROR"
+
+
+class DavinciError(Exception):
+    def __init__(self, code: ErrorCode, message: str, details: dict | None = None):
+        super().__init__(message)
+        self.code = code
+        self.message = message
+        self.details = details or {}
