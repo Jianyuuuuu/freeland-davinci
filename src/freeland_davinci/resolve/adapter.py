@@ -221,6 +221,10 @@ class ResolveAdapter:
         except DavinciError:
             return False
 
+    def connection_diagnostics(self) -> dict[str, Any]:
+        """Return a read-only process diagnostic without opening the scripting bridge."""
+        return self._resolve_process_diagnostics()
+
     def product(self) -> dict:
         resolve = self.resolve
         return {

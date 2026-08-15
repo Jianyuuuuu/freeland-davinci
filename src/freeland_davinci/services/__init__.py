@@ -2,6 +2,8 @@ from .app import AppService
 from .clip import ClipService
 from .color import ColorService
 from .deliver import DeliverService
+from .demo import DemoService
+from .doctor import DoctorService
 from .export import ExportService
 from .fairlight import FairlightService
 from .fusion import FusionService
@@ -18,6 +20,8 @@ __all__ = [
     "ClipService",
     "ColorService",
     "DeliverService",
+    "DemoService",
+    "DoctorService",
     "ExportService",
     "FairlightService",
     "FusionService",

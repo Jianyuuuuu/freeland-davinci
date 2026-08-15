@@ -41,6 +41,15 @@ uv run davinci project current
 uv run davinci timeline list
 ```
 
+For a new installation, start with the explicit readiness report instead:
+
+```bash
+uv run davinci doctor
+uv run davinci demo start --dry-run
+```
+
+`doctor` is read-only: it checks local scripting paths, the Resolve process, bridge availability, and whether a project is open. `demo start` creates a uniquely prefixed, isolated project only when run without `--dry-run`; it restores the previously open project afterwards and returns a cleanup preview command. Cleanup requires the exact demo project name as `--confirm` and cannot target normal projects.
+
 ## Official reference manual for agents
 
 An agent can download the current English DaVinci Resolve reference manual from Blackmagic Design directly, with no path, URL, or interactive input required:
@@ -92,6 +101,8 @@ davinci fusion
 davinci fairlight
 davinci render
 davinci deliver
+davinci demo
+davinci doctor
 davinci export
 davinci inspect
 davinci manual

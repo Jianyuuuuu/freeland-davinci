@@ -18,6 +18,8 @@ PUBLIC_GROUPS = (
     "clip",
     "color",
     "deliver",
+    "demo",
+    "doctor",
     "export",
     "fairlight",
     "fusion",

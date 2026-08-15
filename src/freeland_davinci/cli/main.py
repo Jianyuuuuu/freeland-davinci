@@ -4,6 +4,8 @@ from .app import app as app_app
 from .clip import app as clip_app
 from .color import app as color_app
 from .deliver import app as deliver_app
+from .demo import app as demo_app
+from .doctor import app as doctor_app
 from .export import app as export_app
 from .fairlight import app as fairlight_app
 from .fusion import app as fusion_app
@@ -27,6 +29,8 @@ cli.add_typer(app_app, name="app")
 cli.add_typer(clip_app, name="clip")
 cli.add_typer(color_app, name="color")
 cli.add_typer(deliver_app, name="deliver")
+cli.add_typer(demo_app, name="demo")
+cli.add_typer(doctor_app, name="doctor")
 cli.add_typer(export_app, name="export")
 cli.add_typer(fairlight_app, name="fairlight")
 cli.add_typer(fusion_app, name="fusion")
