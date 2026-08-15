@@ -41,6 +41,20 @@ uv run davinci project current
 uv run davinci timeline list
 ```
 
+## Official reference manual for agents
+
+An agent can download the current English DaVinci Resolve reference manual from Blackmagic Design directly, with no path, URL, or interactive input required:
+
+```bash
+uv run davinci manual sync
+```
+
+The equivalent standalone script is `uv run python scripts/sync_official_manual.py`.
+
+The command discovers the current URL on Blackmagic's official product page, verifies that the response is a PDF, limits the download to 500 MiB, and stores it only in the operating system's local cache. It returns JSON with the local path, official source URL, and SHA-256. It does not download during installation or during normal Resolve operations.
+
+The PDF and its generated metadata remain outside the repository and are not redistributed by this project. The manual is Blackmagic Design material and remains subject to its terms.
+
 ## Safe operating model
 
 Resolve projects can contain valuable production work. Start with a copied project or a disposable timeline, use `--dry-run` whenever the command offers it, and make backups before any write operation.
@@ -80,6 +94,7 @@ davinci render
 davinci deliver
 davinci export
 davinci inspect
+davinci manual
 ```
 
 Use `uv run davinci <group> --help` to discover the current commands and options.

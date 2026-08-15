@@ -23,6 +23,7 @@ PUBLIC_GROUPS = (
     "fusion",
     "inspect",
     "item",
+    "manual",
     "media",
     "project",
     "render",

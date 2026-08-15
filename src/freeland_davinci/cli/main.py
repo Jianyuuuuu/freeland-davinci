@@ -9,6 +9,7 @@ from .fairlight import app as fairlight_app
 from .fusion import app as fusion_app
 from .inspect import app as inspect_app
 from .item import app as item_app
+from .manual import app as manual_app
 from .media import app as media_app
 from .project import app as project_app
 from .render import app as render_app
@@ -37,6 +38,7 @@ cli.add_typer(timeline_app, name="timeline")
 cli.add_typer(timeline_advanced_app, name="timeline-advanced")
 cli.add_typer(inspect_app, name="inspect")
 cli.add_typer(item_app, name="item")
+cli.add_typer(manual_app, name="manual")
 
 
 def main() -> None:
