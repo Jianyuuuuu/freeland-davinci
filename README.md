@@ -32,6 +32,16 @@ cd freeland-davinci
 uv sync --locked
 ```
 
+### Install as an Agent skill
+
+Agents that support the Skills CLI can install the complete local Resolve workflow with one command:
+
+```bash
+npx skills add Jianyuuuuu/freeland-davinci
+```
+
+After installation, the agent follows [SKILL.md](SKILL.md), runs `uv sync --locked`, and begins with `davinci doctor`. Resolve stays on the same machine and uses Local scripting access; no project mutation is performed until the user explicitly approves it.
+
 Run the first diagnostics before changing a project:
 
 ```bash

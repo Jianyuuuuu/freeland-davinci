@@ -1,0 +1,4 @@
+interface:
+  display_name: "DaVinci Resolve Automation"
+  short_description: "Safely operate local DaVinci Resolve through a JSON CLI."
+  default_prompt: "Use $freeland-davinci to inspect and safely operate a local DaVinci Resolve project."
